@@ -53,18 +53,7 @@ export default function Scripts() {
           <Script id="ga-gtag" src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(site.gaId)}`} strategy="afterInteractive" />
         </>
       )}
-      {ads.enabled && (consent === "granted" || consent === "denied") && (
-        <>
-          {consent !== "granted" && (
-            <Script id="ads-npa" strategy="afterInteractive">{`(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;`}</Script>
-          )}
-          <Script
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ads.client)}`}
-            strategy="afterInteractive"
-            crossOrigin="anonymous"
-          />
-        </>
-      )}
+      {/* AdSense itself is loaded in <head> (layout.tsx) so Google can verify the site. */}
       {/* Rendered for "unknown" too, so the banner is in the static HTML and paints with the page
           (as a late client-only paint it became the page's LCP element). Returning visitors never
           see it: the inline head script sets data-consent and CSS hides .consent-banner. */}

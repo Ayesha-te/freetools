@@ -30,9 +30,9 @@ export const site = {
 };
 
 export const ads = {
-  enabled:
-    process.env.NEXT_PUBLIC_ADSENSE_ENABLED === "true" && !!process.env.NEXT_PUBLIC_ADSENSE_CLIENT,
-  client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
+  /** On by default; set NEXT_PUBLIC_ADSENSE_ENABLED=false to turn ads off. */
+  enabled: process.env.NEXT_PUBLIC_ADSENSE_ENABLED !== "false",
+  client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-7772208632850826",
   slots: {
     home: process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME || "",
     tool: process.env.NEXT_PUBLIC_ADSENSE_SLOT_TOOL || "",
