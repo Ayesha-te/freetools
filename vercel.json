@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/categories", "destination": "/tools/", "permanent": true },
+    { "source": "/categories/", "destination": "/tools/", "permanent": true },
+    { "source": "/category", "destination": "/tools/", "permanent": true },
+    { "source": "/category/:slug", "destination": "/categories/:slug/", "permanent": true },
+    { "source": "/tool/:slug", "destination": "/tools/:slug/", "permanent": true },
+    { "source": "/index.html", "destination": "/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

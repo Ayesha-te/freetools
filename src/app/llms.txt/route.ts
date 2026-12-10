@@ -1,5 +1,6 @@
 import { categories, toolsInCategory, toolHref, categoryHref, tools } from "@/lib/tools/registry";
 import { absUrl, site } from "@/lib/site";
+import { posts, blogHref } from "@/content/blog/posts";
 
 export const dynamic = "force-static";
 
@@ -22,6 +23,9 @@ export function GET() {
     for (const t of toolsInCategory(c.slug)) lines.push(`- [${t.name}](${absUrl(toolHref(t.slug))}): ${t.summary}`);
     lines.push("");
   }
+  lines.push("## Guides", "");
+  for (const p of posts) lines.push(`- [${p.h1}](${absUrl(blogHref(p.slug))}): ${p.description}`);
+  lines.push("");
   lines.push(
     "## Optional",
     "",

@@ -13,6 +13,7 @@ import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
 import ToolIcon from "@/components/ToolIcon";
 import FaqList from "@/components/FaqList";
+import { postsForTool, blogHref } from "@/content/blog/posts";
 
 export const dynamicParams = false;
 
@@ -44,6 +45,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   if (!tool || !c) notFound();
   const cat = categoryMap[tool.category];
   const related = c.related.map((s) => toolMap[s]).filter(Boolean);
+  const guides = postsForTool(slug);
   const url = absUrl(toolHref(slug));
 
   const sections = [
@@ -176,6 +178,21 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             <div className="mt-4">
               <FaqList items={c.faq} />
             </div>
+
+            {guides.length > 0 && (
+              <div className="not-prose mt-10 rounded-2xl border border-border bg-surface p-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Related guides</p>
+                <ul className="mt-3 space-y-2">
+                  {guides.map((g) => (
+                    <li key={g.slug}>
+                      <Link href={blogHref(g.slug)} className="font-medium text-ink underline decoration-border-strong underline-offset-4 hover:decoration-ink">
+                        {g.h1}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <p className="mt-8 text-sm text-muted">
               Last reviewed <time dateTime={site.lastUpdated}>{formatDate(site.lastUpdated)}</time> by the {site.name} team.

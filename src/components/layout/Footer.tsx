@@ -49,6 +49,7 @@ export default function Footer() {
           <p className={heading}>Company</p>
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
+              ["Guides", "/blog/"],
               ["About us", "/about/"],
               ["Contact", "/contact/"],
               ["FAQ", "/faq/"],

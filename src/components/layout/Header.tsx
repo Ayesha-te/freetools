@@ -83,6 +83,9 @@ export default function Header() {
               </Link>
             );
           })}
+          <Link href="/blog/" className={cx(navLink, active("/blog/") ? "bg-surface-2 text-ink" : "text-ink-2 hover:text-ink")}>
+            Guides
+          </Link>
         </nav>
         <div className="ml-auto hidden w-full max-w-[17rem] md:block">
           <SearchBox shortcut />
@@ -130,6 +133,7 @@ export default function Header() {
             </Link>
             <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 px-1 text-sm text-ink-2">
               {[
+                ["Guides", "/blog/"],
                 ["About", "/about/"],
                 ["FAQ", "/faq/"],
                 ["Contact", "/contact/"],

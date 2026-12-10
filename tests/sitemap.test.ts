@@ -3,14 +3,16 @@ import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import sitemap from "@/app/sitemap";
 import { categories, tools } from "@/lib/tools/registry";
+import { posts } from "@/content/blog/posts";
 
 const app = path.join(__dirname, "..", "src", "app");
 const urls = sitemap().map((e) => e.url);
 const paths = urls.map((u) => u.replace(/^https:\/\/[^/]+/, ""));
 
 describe("sitemap.xml", () => {
-  it("lists 64 unique URLs on the canonical root domain", () => {
-    expect(urls.length).toBe(64);
+  it("lists every page once on the canonical root domain", () => {
+    // 9 static pages + 6 categories + tools + blog posts
+    expect(urls.length).toBe(9 + categories.length + tools.length + posts.length);
     expect(new Set(urls).size).toBe(urls.length);
     for (const u of urls) expect(u).toMatch(/^https:\/\/toolsprint\.xyz\/([a-z0-9-]+\/)*$/);
   });
@@ -33,8 +35,10 @@ describe("sitemap.xml", () => {
   });
 
   it("includes every static page that has a route, and nothing else", () => {
-    const statics = paths.filter((p) => !p.startsWith("/categories/") && !(p.startsWith("/tools/") && p !== "/tools/"));
-    expect(statics.sort()).toEqual(["/", "/about/", "/contact/", "/disclaimer/", "/faq/", "/privacy-policy/", "/terms/", "/tools/"]);
+    const statics = paths.filter(
+      (p) => !p.startsWith("/categories/") && !(p.startsWith("/tools/") && p !== "/tools/") && !(p.startsWith("/blog/") && p !== "/blog/"),
+    );
+    expect(statics.sort()).toEqual(["/", "/about/", "/blog/", "/contact/", "/disclaimer/", "/faq/", "/privacy-policy/", "/terms/", "/tools/"]);
     for (const p of statics) {
       const file = p === "/" ? path.join(app, "page.tsx") : path.join(app, p.slice(1, -1), "page.tsx");
       expect(existsSync(file), `route for ${p}`).toBe(true);
@@ -44,5 +48,10 @@ describe("sitemap.xml", () => {
       .filter((d) => d.isDirectory() && !d.name.startsWith("[") && existsSync(path.join(app, d.name, "page.tsx")))
       .map((d) => `/${d.name}/`);
     for (const r of routeDirs) expect(paths, `sitemap includes ${r}`).toContain(r);
+  });
+
+  it("includes every blog post", () => {
+    const b = paths.filter((p) => p.startsWith("/blog/") && p !== "/blog/");
+    expect(b.sort()).toEqual(posts.map((x) => `/blog/${x.slug}/`).sort());
   });
 });
